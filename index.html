@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script>
+      // Fix for "Cannot set property fetch of #<Window> which has only a getter"
+      // This prevents libraries from throwing when they try to overwrite window.fetch
+      (function() {
+        try {
+          const originalFetch = window.fetch;
+          Object.defineProperty(window, 'fetch', {
+            configurable: true,
+            enumerable: true,
+            get: function() { return originalFetch; },
+            set: function(v) { console.warn('Blocked attempt to overwrite window.fetch'); }
+          });
+        } catch (e) {
+          console.warn('Failed to defineProperty on fetch, likely already protected');
+        }
+      })();
+    </script>
+    <title>VietExam Master - Trợ lý Soạn đề Tiểu học</title>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
+
